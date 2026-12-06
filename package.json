@@ -1,0 +1,23 @@
+{
+  "name": "base-boot-boot",
+  "description": "The minimal boot, run with Bare: it deploys a package given as a named OS, boot/<name>, and the package unpacks itself there.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "main.js",
+  "modules": [
+    "pear-full-square/base-boot-boot",
+    "pear-full-square/mrepo-base-info",
+    "pear-full-square/pkgm-base-check"
+  ],
+  "principal": [
+    "pear-full-square/base-boot-boot"
+  ],
+  "template": {
+    "repository": "haiccing/base-docs-package",
+    "commit": "c31d22d2ef4e45bdd1782ced0f3b7c40e6eb6a76"
+  },
+  "scripts": {
+    "test": "bare test/run.js"
+  }
+}
