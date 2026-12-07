@@ -16,9 +16,10 @@ Shared by the tests, not a test itself. The contract suite: the same tests, run 
 
 - above the branches: name segments
 - into a branch
-- the tree itself, for a query: a node, its children, a file's content
+- the tree itself: a node, its children, a file's content
 - find: a file that may not be there
 - read
+- select: exact by default, by a match given; the root; nothing below a file
 - pinned: a repository at a recorded state
 - change: put and remove, one commit
 - a tree's entries come in git's order
@@ -29,6 +30,7 @@ Shared by the tests, not a test itself. The contract suite: the same tests, run 
 - merge: fast-forward only when asked
 - merge: disjoint layers are never merged
 - createLayer: orphans under layer segments, leaves only
+- createLayer: the runtime plane's layers, runtime/inbox and runtime/done; runtime alone refused
 - createExecution and deleteBranch: only once merged
 - a deleted branch takes the folders it leaves empty
 - commitTree: a checkpoint replacing the whole tree

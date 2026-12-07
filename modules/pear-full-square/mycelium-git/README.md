@@ -19,8 +19,8 @@ Every path starts with a branch name, from the root: `/main/docs/a`,
 their name segments (`/request` holds `pending`, `execute`, `done`); a full
 branch name is
 its commit's tree. A name is never both a branch and a prefix, so this is
-unambiguous. `mycelium-xpath` navigates it, `*` steps included:
-`/*/*/docs/a` finds `docs/a` in every two-segment branch.
+unambiguous. It is read by path, folder by folder, with its own walk, `*`
+steps included: `/*/*/docs/a` finds `docs/a` in every two-segment branch.
 
 - `openRepo(backend)` → `{ select(path), read(path), find(path), node(path), children(node), bytes(node) }`
   - `select(path)` → `[path, node]` pairs; a node is
@@ -30,10 +30,9 @@ unambiguous. `mycelium-xpath` navigates it, `*` steps included:
   - `find(path)` → the same for a file that may not be there: `null`
     when nothing is at `path`; anything else that is not one file throws,
     as `read` does
-  - `node(path)`, `children(node)`, `bytes(node)` → the tree itself, for
-    a query (`mycelium-xpath`'s `query`): the one node at a plain path,
-    `null` when nothing is there; a node's children as `[name, node]`
-    pairs, `null` for a file; a file's content
+  - `node(path)`, `children(node)`, `bytes(node)` → the tree itself: the
+    one node at a plain path, `null` when nothing is there; a node's
+    children as `[name, node]` pairs, `null` for a file; a file's content
 - `pinned(backend, state)` → the backend with its branches fixed to the
   commits in `state` (`{ branch: commit }`): a repository at a recorded
   state, such as a unit's
@@ -70,10 +69,11 @@ stored names, valid when they come in.
   never squashed into each other.
 - `createLayer(name, message, { author, time })`: a new layer, an orphan
   branch whose first commit has an empty tree. Its first segment must be a
-  layer's: `main`, `packages`, `runtime`, `info`, `protocols`, `links`
-  and `avro` (each on its own), `request`, `haicc` (the management
-  plane's: `haicc/inbox`, `haicc/outbox`), `xpath`, `pending`, `overlay`,
-  `data` or `capability` (with more segments after it). `execute` and `publish` branches are derived, not layers.
+  layer's: `main`, `packages`, `info`, `protocols`, `links` and `avro`
+  (each on its own), `request`, `haicc` (the management plane's:
+  `haicc/inbox`, `haicc/outbox`), `runtime` (the runtime plane's:
+  `runtime/inbox`, `runtime/done`), `xpath`, `pending`, `overlay`, `data`
+  or `capability` (with more segments after it). `execute` and `publish` branches are derived, not layers.
 - `advance(name, commit)`: a branch set to a commit whose objects are
   here, forward only. An existing branch moves only to a commit that holds
   its current one in its history; a new one must start with a reserved
@@ -177,8 +177,7 @@ Adapters, one per engine, each run against the same contract suite
 - A tree's entries come in git's order on every engine (a folder's name
   compared as if it ended in `/`, as native git stores them): the
   isomorphic-git-style adapter sorts them so, since isomorphic-git gives
-  plain name order. Found in step 3, when a report's sections came out in
-  another order on Hypercore.
+  plain name order.
 - `isogitBackend(gitdir, { fs })`: isomorphic-git (1.44.8) over a
   filesystem, node's by default. For compatibility: the same repository,
   read and written by an engine that also runs where native git does not.

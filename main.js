@@ -1,10 +1,11 @@
 // The package's dispatcher, its bundle's main (generated: tools/lib/dispatcher.js).
 // run(target, { dryRun }): every entry, by path. Started as the program
 // (bare <package>.bundle [target] ..., or bare main.js from its folder):
-// the target (a known path; else /run, every argument run.js's). Imported:
-// nothing runs. Docs: haiccing/base-docs-package, test/README.md.
+// the target (a known path, /deploy <folder> its unpacking; else /run,
+// every argument run.js's). Imported: nothing runs. Docs:
+// haiccing/base-docs-package, test/README.md.
 import os from './modules/node_modules/bare-os/index.js'
-import { URL } from './modules/node_modules/bare-url/index.js'
+import { URL, fileURLToPath } from './modules/node_modules/bare-url/index.js'
 import { spawn } from './modules/node_modules/bare-subprocess/index.js'
 
 // The entry points.
@@ -31,7 +32,6 @@ const UNITS = {
   "/test/modules/pear-full-square/mycelium-uri": () => Promise.all([import("./modules/pear-full-square/mycelium-uri/test/names.test.js"), import("./modules/pear-full-square/mycelium-uri/test/relative.test.js"), import("./modules/pear-full-square/mycelium-uri/test/uri.test.js")]),
   "/test/modules/pear-full-square/mycelium-value": () => Promise.all([import("./modules/pear-full-square/mycelium-value/test/value.test.js")]),
   "/test/modules/pear-full-square/mycelium-value-json": () => Promise.all([import("./modules/pear-full-square/mycelium-value-json/test/json.test.js")]),
-  "/test/modules/pear-full-square/mycelium-xpath": () => Promise.all([import("./modules/pear-full-square/mycelium-xpath/test/query.test.js"), import("./modules/pear-full-square/mycelium-xpath/test/request.test.js"), import("./modules/pear-full-square/mycelium-xpath/test/xpath.test.js")]),
   "/test/modules/pear-full-square/pkgm-base-check": () => Promise.all([import("./modules/pear-full-square/pkgm-base-check/test/mrepo.test.js"), import("./modules/pear-full-square/pkgm-base-check/test/package.test.js"), import("./modules/pear-full-square/pkgm-base-check/test/patterns.test.js"), import("./modules/pear-full-square/pkgm-base-check/test/rules.test.js"), import("./modules/pear-full-square/pkgm-base-check/test/tests.test.js")]),
 }
 // The test sets: their tests by name (modules: every module's unit tests).
@@ -189,15 +189,44 @@ async function runEach (target, units, program, print, extra) {
   return { target, ok: results.every(r => r.ok), units: results }
 }
 
+// /deploy started as the program (bare <package> /deploy <folder>): the
+// package unpacks itself into the folder, its deploy.js's deploy({ dir,
+// from, bare, print, printError }) called: dir the folder, made absolute;
+// from this bundle, else the package's folder (a path, no trailing /);
+// bare the Bare running; print and printError a line of standard output,
+// of standard error. Its answer the exit code: 0 deployed, anything else 1;
+// what it throws, its message the last line on standard error, exit 1.
+// Reserved: without deploy.js, refused, never handed to /run.
+async function deployInto (folder) {
+  // console: the program's own answer, a refusal or a failure on standard error
+  if (!ENTRIES['/deploy']) { console.error('no deploy entry: this package cannot unpack itself'); Bare.exitCode = 1; return }
+  if (!folder) { console.error('usage: /deploy <folder>'); Bare.exitCode = 1; return }
+  try {
+    const path = await import('./modules/node_modules/bare-path/index.js')
+    const m = await ENTRIES['/deploy']()
+    if (typeof m.deploy !== 'function') throw new Error('deploy.js has no deploy export: this package cannot unpack itself')
+    const at = fileURLToPath(bundle ?? import.meta.url)
+    const from = bundle ? at : path.dirname(at)
+    // console: the package's own lines, a line of standard output, of standard error
+    const code = await m.deploy({ dir: path.resolve(os.cwd(), folder), from, bare: os.execPath(), print: line => console.log(line), printError: line => console.error(line) })
+    Bare.exitCode = code === 0 ? 0 : 1
+  } catch (err) {
+    // catch: what the package's deploy threw, or its entry failing to load: said last, exit 1
+    console.error(err?.message ?? String(err))
+    Bare.exitCode = 1
+  }
+}
+
 // Started as the program: this bundle, or this main.js, is what Bare was started with.
 const started = Bare.argv[1] ? new URL(Bare.argv[1], `file://${os.cwd()}/`).href : null
 if (started && (started === (bundle ?? import.meta.url))) {
   const target = Bare.argv[2]
+  const dryRun = Bare.argv.includes('--dry-run')
   if (target && UNITS[target]) await UNITS[target]() // a unit: its tests here, brittle's report, its exit code
+  else if (target === '/deploy' && !(dryRun && ENTRIES['/deploy'])) await deployInto(Bare.argv[3])
   else if (target && (target === '/' || expand(target) || ENTRIES[target] && target !== '/run')) {
-    const dryRun = Bare.argv.includes('--dry-run')
     const r = await run(target, { dryRun, print: line => console.log(line) })
-    if (dryRun || target === '/protocol' || target === '/deploy') console.log(JSON.stringify(dryRun ? r : Object.keys(r)))
+    if (dryRun || target === '/protocol') console.log(JSON.stringify(dryRun ? r : Object.keys(r)))
     else { console.log(JSON.stringify(r)); Bare.exitCode = r.ok ? 0 : 1 }
   } else if (ENTRIES['/run']) await run('/run')
 }

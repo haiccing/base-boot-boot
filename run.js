@@ -1,12 +1,14 @@
 // The minimal boot, as a program: run with Bare from its bundle
-// (bare base-boot-boot.bundle /run <name> <org>/<package> [--work=<folder>])
-// or from the package's folder (bare run.js <name> <org>/<package>
+// (bare base-boot-boot.bundle /run <org>/<package> [<name>] [--work=<folder>])
+// or from the package's folder (bare run.js <org>/<package> [<name>]
 // [--work=<folder>]).
-//   <name>              the named OS: boot/<name>, at <work>/mrepos/boot/<name>/
 //   <org>/<package>     the package given, from <work>/sources/
+//   <name>              the named OS: boot/<name>, at <work>/mrepos/boot/<name>/,
+//                       linked from boot/boot/<name>/; the package's name by
+//                       default; not boot (the boot's own folder)
 //   --work=<folder>     the work folder: the current one by default
-// The Bare running this is the one the package's deploy is run with. Its
-// exit code: 0 deployed, 1 failed.
+// The package unpacks itself through its /deploy entry, run with the Bare
+// running this. Its exit code: 0 deployed, 1 failed.
 // Our modules from the package's own modules/ (no node_modules above them here).
 import process from './modules/node_modules/bare-process/index.js'
 import { deploy } from './modules/pear-full-square/base-boot-boot/index.js'

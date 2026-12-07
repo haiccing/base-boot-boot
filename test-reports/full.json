@@ -1,8 +1,8 @@
 {
   "package": "haiccing/base-boot-boot",
-  "content": "7a70cd4d389c528879611bd2e5447f326f89c75e6a8bbafe82b4c5a9d0cb43e3",
+  "content": "6df87f9ce079aca916340d05a5cd0e9e0ca8035ef07e35f580ceaeffca8f3627",
   "bare": "v1.36.0",
-  "date": "2026-12-06T06:17:46.602Z",
+  "date": "2026-12-07T07:34:03.713Z",
   "set": "full",
   "ok": true,
   "units": [
@@ -14,8 +14,8 @@
         "total": 1
       },
       "asserts": {
-        "passed": 5,
-        "total": 5
+        "passed": 6,
+        "total": 6
       },
       "failures": []
     },
@@ -75,12 +75,12 @@
       "unit": "/test/modules/pear-full-square/base-boot-boot",
       "ok": true,
       "tests": {
-        "passed": 9,
-        "total": 9
+        "passed": 11,
+        "total": 11
       },
       "asserts": {
-        "passed": 84,
-        "total": 84
+        "passed": 120,
+        "total": 120
       },
       "failures": []
     },
@@ -140,12 +140,12 @@
       "unit": "/test/modules/pear-full-square/mycelium-git",
       "ok": true,
       "tests": {
-        "passed": 144,
-        "total": 144
+        "passed": 154,
+        "total": 154
       },
       "asserts": {
-        "passed": 804,
-        "total": 804
+        "passed": 844,
+        "total": 844
       },
       "failures": []
     },
@@ -202,28 +202,15 @@
       "failures": []
     },
     {
-      "unit": "/test/modules/pear-full-square/mycelium-xpath",
-      "ok": true,
-      "tests": {
-        "passed": 25,
-        "total": 25
-      },
-      "asserts": {
-        "passed": 170,
-        "total": 170
-      },
-      "failures": []
-    },
-    {
       "unit": "/test/modules/pear-full-square/pkgm-base-check",
       "ok": true,
       "tests": {
-        "passed": 29,
-        "total": 29
+        "passed": 30,
+        "total": 30
       },
       "asserts": {
-        "passed": 110,
-        "total": 110
+        "passed": 116,
+        "total": 116
       },
       "failures": []
     }

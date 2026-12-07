@@ -21,5 +21,4 @@ modules for linux-x64, linux-arm64, each with its version, licence and source in
 - [mycelium-uri](pear-full-square/mycelium-uri/)
 - [mycelium-value](pear-full-square/mycelium-value/)
 - [mycelium-value-json](pear-full-square/mycelium-value-json/)
-- [mycelium-xpath](pear-full-square/mycelium-xpath/)
 - [pkgm-base-check](pear-full-square/pkgm-base-check/)
