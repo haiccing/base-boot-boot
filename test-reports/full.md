@@ -1,6 +1,6 @@
 # Test report: haiccing/base-boot-boot
 
-The package passed its `full` set: all 16 units, 308 of 308 tests and 1993 of 1993 asserts.
+The package passed its `full` set: all 16 units, 311 of 311 tests and 1991 of 1991 asserts.
 
 | | |
 |---|---|
@@ -8,31 +8,31 @@ The package passed its `full` set: all 16 units, 308 of 308 tests and 1993 of 19
 | Set | `full` |
 | Result | passed |
 | Units | 16 of 16 passed |
-| Tests | 308 of 308 passed |
-| Asserts | 1993 of 1993 passed |
-| Run | 2026-12-07 20:20 UTC |
+| Tests | 311 of 311 passed |
+| Asserts | 1991 of 1991 passed |
+| Run | 2026-12-15 10:33 UTC |
 | Bare | v1.36.0 |
-| Content | `4e9aabc25d5e67a96021987782a172d30cc5072c41e805e0e7d6b579efed9e12` |
+| Content | `dc14b13c4afe7aff43f0eda848f48a10d9db12b53df005d139e2adec5a0553b4` |
 
 ## Units
 
 | Unit | Result | Tests | Asserts |
 |---|---|---|---|
-| `/test/named-os` | passed | 1 of 1 | 6 of 6 |
-| `/test/info` | passed | 1 of 1 | 2 of 2 |
-| `/test/code` | passed | 1 of 1 | 2 of 2 |
-| `/test/mrepo` | passed | 1 of 1 | 1 of 1 |
-| `/test/package` | passed | 1 of 1 | 1 of 1 |
-| `/test/modules/pear-full-square/base-boot-boot` | passed | 11 of 11 | 120 of 120 |
-| `/test/modules/pear-full-square/mrepo-base-info` | passed | 11 of 11 | 92 of 92 |
-| `/test/modules/pear-full-square/mrepo-base-request` | passed | 48 of 48 | 422 of 422 |
-| `/test/modules/pear-full-square/mycelium-avro` | passed | 12 of 12 | 91 of 91 |
-| `/test/modules/pear-full-square/mycelium-container-document` | passed | 1 of 1 | 8 of 8 |
-| `/test/modules/pear-full-square/mycelium-git` | passed | 154 of 154 | 844 of 844 |
-| `/test/modules/pear-full-square/mycelium-topic-folder` | passed | 10 of 10 | 54 of 54 |
-| `/test/modules/pear-full-square/mycelium-uri` | passed | 22 of 22 | 215 of 215 |
-| `/test/modules/pear-full-square/mycelium-value` | passed | 3 of 3 | 16 of 16 |
-| `/test/modules/pear-full-square/mycelium-value-json` | passed | 1 of 1 | 3 of 3 |
-| `/test/modules/pear-full-square/pkgm-base-check` | passed | 30 of 30 | 116 of 116 |
+| `bundle/test/named-os` | passed | 1 of 1 | 6 of 6 |
+| `bundle/test/info` | passed | 1 of 1 | 2 of 2 |
+| `bundle/test/code` | passed | 1 of 1 | 2 of 2 |
+| `bundle/test/mrepo` | passed | 1 of 1 | 1 of 1 |
+| `bundle/test/package` | passed | 1 of 1 | 1 of 1 |
+| `bundle/test/modules/pear-full-square/base-boot-boot` | passed | 11 of 11 | 120 of 120 |
+| `bundle/test/modules/pear-full-square/mrepo-base-info` | passed | 11 of 11 | 77 of 77 |
+| `bundle/test/modules/pear-full-square/mrepo-base-request` | passed | 48 of 48 | 422 of 422 |
+| `bundle/test/modules/pear-full-square/mycelium-avro` | passed | 12 of 12 | 91 of 91 |
+| `bundle/test/modules/pear-full-square/mycelium-container-document` | passed | 1 of 1 | 8 of 8 |
+| `bundle/test/modules/pear-full-square/mycelium-git` | passed | 154 of 154 | 844 of 844 |
+| `bundle/test/modules/pear-full-square/mycelium-topic-folder` | passed | 10 of 10 | 54 of 54 |
+| `bundle/test/modules/pear-full-square/mycelium-uri` | passed | 22 of 22 | 215 of 215 |
+| `bundle/test/modules/pear-full-square/mycelium-value` | passed | 3 of 3 | 16 of 16 |
+| `bundle/test/modules/pear-full-square/mycelium-value-json` | passed | 1 of 1 | 3 of 3 |
+| `bundle/test/modules/pear-full-square/pkgm-base-check` | passed | 33 of 33 | 129 of 129 |
 
 Written by the package's pre-release from `full.json`, beside it. The content is the hash of the bundle that was tested, its test reports left out.
